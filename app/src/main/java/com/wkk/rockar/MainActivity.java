@@ -20,6 +20,7 @@ public class MainActivity extends Activity implements SurfaceHolder.Callback, Ca
     boolean[][] mask = new boolean[N][W * H];
     Camera camera;
     View overlay;
+    Vision vision;
     int fw, fh;
 
     @Override
@@ -33,6 +34,8 @@ public class MainActivity extends Activity implements SurfaceHolder.Callback, Ca
         overlay = new Overlay(this);
         root.addView(preview);
         root.addView(overlay);
+        vision = new Vision(this);
+        root.addView(vision);
         setContentView(root);
         if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED)
             requestPermissions(new String[]{Manifest.permission.CAMERA}, 1);
